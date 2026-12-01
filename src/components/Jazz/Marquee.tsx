@@ -41,7 +41,7 @@ const ITEMS = [
     // prominence rather than a change of category, which is why Bravo Outsider
     // belongs here but not in the nav.
     "OSCARS OUTSIDER",
-    "BRAVO OUTSIDER",
+    // TEMP (Bravo Outsider hidden, Craig 2026-12-01): "BRAVO OUTSIDER",
     "HOME ASSISTANT",
     "TOTALCONNECT",
 ];

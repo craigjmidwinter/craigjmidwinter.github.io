@@ -10,7 +10,7 @@ import {Marquee} from "@/components/Jazz/Marquee";
 import {Work} from "@/components/Jazz/Work";
 import {About} from "@/components/Jazz/About";
 import {Podcast} from "@/components/Jazz/Podcast";
-import {BravoOutsider} from "@/components/Jazz/BravoOutsider";
+// TEMP (Bravo Outsider hidden, Craig 2026-12-01): import {BravoOutsider} from "@/components/Jazz/BravoOutsider";
 import {Archive} from "@/components/Jazz/Archive";
 import {Contact} from "@/components/Jazz/Contact";
 
@@ -87,7 +87,8 @@ export default function ClientLanding({episodes, posts}: ClientLandingProps) {
                 <Work />
                 <About />
                 <Podcast episodes={episodes} />
-                <BravoOutsider />
+                {/* TEMP: hide Bravo Outsider (Craig 2026-12-01). Undo: revert the TEMP commit. */}
+                {/* <BravoOutsider /> */}
                 <Archive posts={posts} />
             </main>
             <Contact />
