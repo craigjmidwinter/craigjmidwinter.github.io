@@ -7,7 +7,7 @@ export default function NotFound() {
     return (
         <NotFoundPage
             message="This post either moved, never existed, or got lost in one of the many migrations this blog has survived."
-            backHref="/blog"
+            backHref="/blog/"
             backLabel="← ALL POSTS"
         />
     );

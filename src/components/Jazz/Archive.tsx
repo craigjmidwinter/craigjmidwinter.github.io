@@ -131,7 +131,7 @@ export function Archive({posts}: { posts: Post[] }) {
             {recent.length > 0 && (
                 <Rows>
                     {recent.map((post) => (
-                        <Row key={post.slug} href={`/blog/${post.slug}`}>
+                        <Row key={post.slug} href={`/blog/${post.slug}/`}>
                             <RowDate>{formatDate(post.date_published)}</RowDate>
                             <RowTitle>{post.title}</RowTitle>
                             <RowArrow aria-hidden="true">↗</RowArrow>
@@ -141,7 +141,7 @@ export function Archive({posts}: { posts: Post[] }) {
             )}
 
             {count > 0 && (
-                <AllPosts href="/blog">
+                <AllPosts href="/blog/">
                     ALL {count} {count === 1 ? "POST" : "POSTS"} ↗
                 </AllPosts>
             )}

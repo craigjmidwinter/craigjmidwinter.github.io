@@ -1,6 +1,6 @@
 import {getAllPosts, Post} from "@/service/blog";
 import {excerpt} from "@/components/Jazz/postMeta";
-import {BLOG_DESCRIPTION, SITE_NAME, SITE_URL} from "../siteMeta";
+import {BLOG_DESCRIPTION, SITE_NAME, SITE_URL, canonicalPath} from "../siteMeta";
 
 /**
  * Static RSS 2.0 feed.
@@ -39,6 +39,13 @@ function pubDate(value: string | undefined): string {
 }
 
 function postUrl(post: Post): string {
+    return `${SITE}${canonicalPath(`/blog/${post.slug}`)}`;
+}
+
+/** The guid stays the slash-less URL the feed has always published: readers key
+ *  items on the guid string, so changing it would re-deliver every post as new.
+ *  Only <link> moves to the canonical, non-redirecting URL. */
+function postGuid(post: Post): string {
     return `${SITE}/blog/${post.slug}`;
 }
 
@@ -50,7 +57,7 @@ function item(post: Post): string {
         "        <item>",
         `            <title>${esc(post.title ?? "")}</title>`,
         `            <link>${esc(url)}</link>`,
-        `            <guid isPermaLink="true">${esc(url)}</guid>`,
+        `            <guid isPermaLink="true">${esc(postGuid(post))}</guid>`,
         date ? `            <pubDate>${esc(date)}</pubDate>` : "",
         `            <description>${esc(excerpt(post, 300))}</description>`,
         "        </item>",
@@ -69,7 +76,7 @@ export async function GET() {
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
     <channel>
         <title>${esc(FEED_TITLE)}</title>
-        <link>${SITE}/blog</link>
+        <link>${SITE}${canonicalPath("/blog")}</link>
         <description>${esc(FEED_DESCRIPTION)}</description>
         <language>en</language>
         <atom:link href="${SITE}/feed.xml" rel="self" type="application/rss+xml"/>
