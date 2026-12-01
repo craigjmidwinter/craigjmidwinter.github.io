@@ -18,11 +18,11 @@ Now, I am not a Node-RED expert by any means-- it’s actually been a couple of 
 
 I prefaced this tutorial with the fact that I am not a Node-RED expert because there are a lot of ways this flow could be accomplished, and I’m not 100% sure if my implementation breaks any common conventions-- there could be a more Node-REDy way to do this, and if there is, please leave me a comment to let me know what you would do different!
 
-If you are looking for a real Node-RED guru or a crash-course on some of the fundamentals of integrating Node-RED with Home Assistant, I recommend checking out the excellent [DIY Futurism blog by u/diybrad](https://diyfuturism.com/). He’s great Home Automation blogger who has got a lot of excellent posts about his implementations of automations in Node-RED and it’s a great point of reference for anybody just starting out with the tool.
+If you are looking for a real Node-RED guru or a crash-course on some of the fundamentals of integrating Node-RED with Home Assistant, I recommend checking out the excellent [DIY Futurism blog by u/diybrad](https://web.archive.org/web/20180603133853/http://diyfuturism.com/). He’s great Home Automation blogger who has got a lot of excellent posts about his implementations of automations in Node-RED and it’s a great point of reference for anybody just starting out with the tool.
 
 ## Assumptions
 
-I’m going to assume that you already have Node-RED running and configured with your Home Assistant installation. If you haven’t, check out [this post on DIY Futurism](https://diyfuturism.com/index.php/2017/11/26/the-open-source-smart-home-getting-started-with-home-assistant-node-red/) for how to do that. Additionally, like my previous post on this matter, I’m going to assume that you have configured the telegram_bot platform using [the webhook](https://www.home-assistant.io/components/telegram_bot.webhooks/) or [polling method](https://www.home-assistant.io/components/telegram_bot.polling/) on your Home Assistant install.
+I’m going to assume that you already have Node-RED running and configured with your Home Assistant installation. If you haven’t, check out [this post on DIY Futurism](https://web.archive.org/web/20180604224353/http://diyfuturism.com/index.php/2017/11/26/the-open-source-smart-home-getting-started-with-home-assistant-node-red/) for how to do that. Additionally, like my previous post on this matter, I’m going to assume that you have configured the telegram_bot platform using [the webhook](https://www.home-assistant.io/components/telegram_bot.webhooks/) or [polling method](https://www.home-assistant.io/components/telegram_bot.polling/) on your Home Assistant install.
 
 Ok, now that that’s all out of the way, let’s get our hands dirty!
 ![](https://s3.us-west-2.amazonaws.com/mid-midwinter.cc/images/BkVNvaZRz.png)
@@ -65,13 +65,12 @@ This function here is the main reason why I said that I am not entirely sure if 
 With that said, I think this is an elegant enough way of handling the data here. If you are planning on having a lot of different telegram_callback automations, I’d recommend saving the first two nodes in this as a sub-flow so that you can reuse it as the entrypoint for all your callback automations.
 
 On to the next node!
-![](https://s3.us-west-2.amazonaws.com/mid-midwinter.cc/images/HyPi-T@0M.png)
 The next node here is a simple switch and if we look at how this node is configured, you can see that it is matching on the two commands that we defined in our keyboard in the initial message, with a separate exit-point for each of the two responses.
 ![](https://s3.us-west-2.amazonaws.com/mid-midwinter.cc/images/r1zaKabRf.png)
 From both the exit point of the ‘No’ and the 'Yes' response we just flow into a change node. They both look very similar to this, the only difference is what we set the reply message to. We use this change node to add a field called message to the data object and set it to the message we want to send in the callback.  I’ve also got the yes exit point flowing into another service call just to illustrate where we would branch off and fire our automation.
 
 Both the yes and no change nodes flow into the same service call node. Here’s how that looks--
-![](https://s3.us-west-2.amazonaws.com/mid-midwinter.cc/images/HkGm9aZAM.png)![](https://149walnut.com/images/HkGm9aZAM.png)
+![](https://s3.us-west-2.amazonaws.com/mid-midwinter.cc/images/HkGm9aZAM.png)
 This node calls the answer_callback_query service of telegram_bot. We set the data in this node to be an empty object by using a set of empty curly-boys (that’s definitely a technical term). We don’t need to set the data here for the same reason that we can share this node for both yes and no-- The Home Assistant service call node will look for the data object in the payload we created and use that for the data in the service call if it exists!
 
 That should about cover it! Please feel free to comment with any questions or improvements you might have!

@@ -6,7 +6,7 @@ date_updated: 2018-12-14T03:59:33.000Z
 tags: Home Assistant, YAML, Programming, Dominos, Home Automation, Telegram
 ---
 
-***Note: If you were linked here to see my telegram keyboard/callback implementation, [I've got a more complete example here](https://midwinter.cc/post/the-simple-guide-to-creating-actionable-notifications-in-home-assistant-using-telegram-s-custom-inline-keyboard-and-telegram_callbacks_SJiJnOqpG/)***
+***Note: If you were linked here to see my telegram keyboard/callback implementation, [I've got a more complete example here](/blog/2018-05-the-simple-guide-to-creating-actionable-notifications-in-home-assistant-using-telegrams-custom-inline-keyboard-and-telegram_callbacks/)***
 
 A good automation takes an action that you regularly perform and does it for you-- a great automation amplifies your laziest personality traits and takes them to new depths.
 
