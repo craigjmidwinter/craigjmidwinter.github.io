@@ -57,41 +57,35 @@ const NavLink = styled.a<{ $active?: boolean }>`
         `}
 `;
 
+type NavPage = "home" | "blog" | "nameplate";
+
 interface NavItem {
-    href: string;
+    /** Section id on the landing page, or an absolute path for a page of its own. */
+    target: string;
     label: string;
-    active?: boolean;
+    /** The page this item marks as current, if it is a page rather than a section. */
+    page?: NavPage;
 }
 
-const SECTIONS: NavItem[] = [
-    {href: "#work", label: "WORK"},
-    {href: "#about", label: "ABOUT"},
-    {href: "#pod", label: "POD"},
-    {href: "#archive", label: "NOTES"},
-    {href: "/nameplate/", label: "NAMEPLATES"},
-    {href: "#contact", label: "CONTACT"},
+/** One bar for every page: the same links in the same order everywhere. Section
+ *  anchors are in-page on the landing page and point back at it from elsewhere. */
+const ITEMS: NavItem[] = [
+    {target: "#work", label: "WORK"},
+    {target: "#about", label: "ABOUT"},
+    {target: "#pod", label: "POD"},
+    {target: "#archive", label: "NOTES"},
+    {target: "/blog/", label: "BLOG", page: "blog"},
+    {target: "/nameplate/", label: "NAMEPLATES", page: "nameplate"},
+    {target: "#contact", label: "CONTACT"},
 ];
 
-/** Blog variant: the same bar, but every anchor points back at the landing page
- *  and BLOG is the current page. */
-const BLOG_SECTIONS: NavItem[] = [
-    {href: "/#work", label: "WORK"},
-    {href: "/#about", label: "ABOUT"},
-    {href: "/#pod", label: "POD"},
-    {href: "/blog", label: "BLOG", active: true},
-    {href: "/#contact", label: "CONTACT"},
-];
-
-/** Nameplate tool page: the blog bar, with NAMEPLATES as the current page. */
-const NAMEPLATE_SECTIONS: NavItem[] = [
-    ...BLOG_SECTIONS.filter((s) => s.href !== "/#contact").map((s) => ({...s, active: false})),
-    {href: "/nameplate/", label: "NAMEPLATES", active: true},
-    {href: "/#contact", label: "CONTACT"},
-];
-
-export function Nav({page = "home"}: { page?: "home" | "blog" | "nameplate" }) {
+export function Nav({page = "home"}: { page?: NavPage }) {
     const isBlog = page !== "home";
-    const sections = page === "nameplate" ? NAMEPLATE_SECTIONS : isBlog ? BLOG_SECTIONS : SECTIONS;
+    const sections = ITEMS.map((item) => ({
+        href: item.target.startsWith("#") && isBlog ? `/${item.target}` : item.target,
+        label: item.label,
+        active: item.page !== undefined && item.page === page,
+    }));
 
     return (
         <Bar aria-label="Primary">

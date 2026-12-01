@@ -574,7 +574,7 @@ export default function ClientBlogListing({posts}: { posts: Post[] }) {
 
                 {featured && (
                     <FeaturedSection>
-                        <FeaturedCard href={`/blog/${featured.slug}`}>
+                        <FeaturedCard href={`/blog/${featured.slug}/`}>
                             {featured.cover_image ? (
                                 <FeaturedImage src={featured.cover_image} alt="" />
                             ) : (
@@ -612,7 +612,7 @@ export default function ClientBlogListing({posts}: { posts: Post[] }) {
                     {rest.length > 0 ? (
                         <Grid>
                             {rest.map((post, i) => (
-                                <Card key={post.slug} href={`/blog/${post.slug}`}>
+                                <Card key={post.slug} href={`/blog/${post.slug}/`}>
                                     <Shape
                                         aria-hidden="true"
                                         $accent={ACCENTS[i % ACCENTS.length]}

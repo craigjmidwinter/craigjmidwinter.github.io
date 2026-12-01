@@ -741,7 +741,7 @@ export default function ClientBlogPost({post, nextPost}: ClientBlogPostProps) {
                     ))}
 
                     <HeroInner>
-                        <BackButton href="/blog">← ALL POSTS</BackButton>
+                        <BackButton href="/blog/">← ALL POSTS</BackButton>
                         <MetaRow>
                             <MetaDate>{formatPostDate(post)}</MetaDate>
                             <MetaDetail>{postMeta(post)}</MetaDetail>
@@ -792,11 +792,11 @@ export default function ClientBlogPost({post, nextPost}: ClientBlogPostProps) {
                         <KeepInner>
                             <div>
                                 <KeepLabel>KEEP READING</KeepLabel>
-                                <NextTitle href={`/blog/${nextPost.slug}`}>
+                                <NextTitle href={`/blog/${nextPost.slug}/`}>
                                     {nextPost.title}
                                 </NextTitle>
                             </div>
-                            <IndexButton href="/blog">INDEX ↗</IndexButton>
+                            <IndexButton href="/blog/">INDEX ↗</IndexButton>
                         </KeepInner>
                     </KeepReading>
                 )}

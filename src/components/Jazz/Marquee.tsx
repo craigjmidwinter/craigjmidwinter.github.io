@@ -33,6 +33,7 @@ const Run = styled.span`
 
 const ITEMS = [
     "MULTICAM TOOLBOX",
+    "GETVECT",
     "RIPLINE",
     "MAIL MUNCHER",
     "KATRA",

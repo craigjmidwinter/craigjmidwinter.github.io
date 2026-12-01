@@ -6,9 +6,9 @@ date_updated: 2018-12-11T22:42:45.000Z
 tags: Home Assistant, Telegram, YAML, Home Automation
 ---
 
-*Note: If you'd like to see how this is implemented with Node-RED instead, [check this post](https://midwinter.cc/post/telegram-keyboard-and-callbacks-in-home-assistant-with-node-red_r1Fa56ZRz/#top).*
+*Note: If you'd like to see how this is implemented with Node-RED instead, [check this post](/blog/2018-05-telegram-keyboard-and-callbacks-in-home-assistant-with-node-red/).*
 
-A while ago I made [this post](https://midwinter.cc/post/my-house-orders-pizza-for-me-dominos-pizza-automation-using-home-assistant_SJY1zsc0W/) about creating an automation and Home Assistant integration to allow my house to order pizza for me. In the months since, I’ve noticed it referenced on a few occasions when people have been looking for more information on how to use the inline keyboard functionality in conjunction with the Telegram callbacks in order to create an actionable notification in Home Assistant.
+A while ago I made [this post](/blog/2017-11-my-house-automatically-orders-pizza-for-me-dominos-pizza-automation-using-home-assistant/) about creating an automation and Home Assistant integration to allow my house to order pizza for me. In the months since, I’ve noticed it referenced on a few occasions when people have been looking for more information on how to use the inline keyboard functionality in conjunction with the Telegram callbacks in order to create an actionable notification in Home Assistant.
 ![](https://s3.us-west-2.amazonaws.com/mid-midwinter.cc/images/BJWTz95Tf.png)
 Since that post is a bit long and only partially focuses on that functionality, I thought I’d cut the bullshit and make a quick post that focuses on it. If anyone has questions about this, feel free to leave a comment and I’ll try to answer. I’ll also try and keep this page updated with the answers to any questions that come up over time.
 
