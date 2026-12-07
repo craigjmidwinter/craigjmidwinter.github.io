@@ -37,6 +37,7 @@ const ITEMS = [
     "RIPLINE",
     "MAIL MUNCHER",
     "KATRA",
+    "GALAXY BRAIN",
     "GOALFEED",
     // Kept adjacent so the two shows read as a pair. The marquee is a degree of
     // prominence rather than a change of category, which is why Bravo Outsider
@@ -45,6 +46,7 @@ const ITEMS = [
     // TEMP (Bravo Outsider hidden, Craig 2026-12-01): "BRAVO OUTSIDER",
     "HOME ASSISTANT",
     "TOTALCONNECT",
+    "RETRO WEATHER CHANNEL",
 ];
 
 // Non-breaking spaces so the separator never collapses at the span seam —

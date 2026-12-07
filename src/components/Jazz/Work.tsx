@@ -77,6 +77,15 @@ const ITEMS: WorkItem[] = [
         shadow: INK,
     },
     {
+        title: "Galaxy Brain",
+        href: "https://github.com/craigjmidwinter/galaxy-brain",
+        description:
+            "Organizes your coding agents into a team across your own machines. You talk to one conductor; it delegates work to sessions on whichever machine fits, every job reports to one shared record, and only the decisions that need a person come up to you.",
+        tags: "PYTHON · TMUX · AGENTS",
+        motif: "yellowSquare",
+        shadow: PURPLE,
+    },
+    {
         title: "total-connect-client",
         href: "https://github.com/craigjmidwinter/total-connect-client",
         description:
@@ -84,6 +93,15 @@ const ITEMS: WorkItem[] = [
         tags: "PYTHON · PYPI · HOME ASSISTANT",
         motif: "inkCircle",
         shadow: PURPLE,
+    },
+    {
+        title: "Retro Weather Channel",
+        href: "https://www.youtube.com/watch?v=s-OLaWlwFG4",
+        description:
+            "Winnipeg weather around the clock, in the style of a 1990s cable weather channel: forecast slides and a scrolling ticker, as a 24/7 YouTube livestream.",
+        tags: "LIVESTREAM · WINNIPEG · 24/7",
+        motif: "tealCircle",
+        shadow: YELLOW,
     },
 ];
 
