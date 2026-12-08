@@ -2,14 +2,18 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 <url>
 <loc>https://midwinter.io/</loc>
-<lastmod>2026-08-14T12:00:00.000Z</lastmod>
+<lastmod>2026-12-07T21:00:00.000Z</lastmod>
 </url>
 <url>
 <loc>https://midwinter.io/blog/</loc>
-<lastmod>2026-08-14T12:00:00.000Z</lastmod>
+<lastmod>2026-12-07T21:00:00.000Z</lastmod>
 </url>
 <url>
 <loc>https://midwinter.io/nameplate/</loc>
+</url>
+<url>
+<loc>https://midwinter.io/blog/2026-12-galaxy-brain-is-public/</loc>
+<lastmod>2026-12-07T21:00:00.000Z</lastmod>
 </url>
 <url>
 <loc>https://midwinter.io/blog/2026-08-putting-the-pit-crew-loop-to-the-test/</loc>
