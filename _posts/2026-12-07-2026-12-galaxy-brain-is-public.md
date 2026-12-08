@@ -17,7 +17,7 @@ Past a few coding agents, you stop being the person with the ideas and become th
 
 Galaxy Brain gives the agents a structure instead. You talk to one conductor. It hands work to sessions on whichever of your machines fits, the laptop, the desktop, the box in the closet. Every job reports back to one shared record, and only the decisions that actually need a person come up to you, as a card you answer once.
 
-It works with Claude Code and Codex, inside the plain tmux sessions you already run. It's three layers in one repository: the daemon that places and tracks jobs across machines, the session layer that knows which agent is working, waiting or stuck, and a picker for hopping between them. When your machines are full you can add cloud boxes on your own account, under a hard cost cap you set, and they delete themselves when their time is up.
+It works with Claude Code and Codex, inside the plain tmux sessions you already run. It's three layers in one repository: the daemon that places and tracks jobs across machines, the session layer that knows which agent is working, waiting or stuck, and a picker for hopping between them. When your machines are full you can add cloud boxes on your own account, under a hard cost cap you set, and they shut down at a deadline you choose (on AWS that deletes them; on DigitalOcean gb's reaper does).
 
 ## Trying it
 
