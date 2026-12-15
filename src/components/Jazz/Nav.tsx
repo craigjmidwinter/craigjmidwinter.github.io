@@ -73,6 +73,7 @@ const ITEMS: NavItem[] = [
     {target: "#work", label: "WORK"},
     {target: "#about", label: "ABOUT"},
     {target: "#pod", label: "POD"},
+    {target: "#weather", label: "WEATHER"},
     {target: "#archive", label: "NOTES"},
     {target: "/blog/", label: "BLOG", page: "blog"},
     {target: "/nameplate/", label: "NAMEPLATES", page: "nameplate"},

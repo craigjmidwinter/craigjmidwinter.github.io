@@ -2,6 +2,7 @@
 import ClientLandingPage from "./ClientLandingPage";
 import {getAllPosts} from "@/service/blog";
 import {EPISODES, EPISODES_FETCHED_AT} from "@/data/episodes";
+import {WeatherChannel} from "@/components/Jazz/WeatherChannel";
 
 /** Days after which the committed episode snapshot is worth refreshing. */
 const STALE_AFTER_DAYS = 21;
@@ -33,7 +34,7 @@ export default async function Page() {
         );
     }
 
-    return <ClientLandingPage episodes={episodes} posts={posts}/>;
+    return <ClientLandingPage episodes={episodes} posts={posts} weather={<WeatherChannel/>}/>;
 }
 
 // Force static generation

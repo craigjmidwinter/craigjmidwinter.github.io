@@ -1,6 +1,7 @@
 "use client";
 
 import styled, { css } from "styled-components";
+import { WEATHER_LIVE_URL } from "./weatherStream";
 
 type Motif = "tealCircle" | "purpleTriangle" | "yellowSquare" | "inkArch" | "inkCircle";
 
@@ -96,7 +97,8 @@ const ITEMS: WorkItem[] = [
     },
     {
         title: "Retro Weather Channel",
-        href: "https://www.youtube.com/watch?v=s-OLaWlwFG4",
+        // By channel, not video id: the stream id changes whenever it restarts.
+        href: WEATHER_LIVE_URL,
         description:
             "Winnipeg weather around the clock, in the style of a 1990s cable weather channel: forecast slides and a scrolling ticker, as a 24/7 YouTube livestream.",
         tags: "LIVESTREAM · WINNIPEG · 24/7",
@@ -222,7 +224,8 @@ export function Work() {
         <Section id="work">
             <Header>
                 <Heading>Selected work</Heading>
-                <Count>07 THINGS I&apos;VE BUILT</Count>
+                {/* Derived, so adding or dropping a card cannot leave the count wrong. */}
+                <Count>{String(ITEMS.length).padStart(2, "0")} THINGS I&apos;VE BUILT</Count>
             </Header>
             <Grid>
                 {ITEMS.map((item) => (

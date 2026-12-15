@@ -74,9 +74,12 @@ const GlobalStyle = createGlobalStyle`
 interface ClientLandingProps {
     episodes: PlaylistItem[];
     posts: Post[];
+    /** The #weather section, rendered on the server by page.tsx so it ships no JS of
+     *  its own. Do not import WeatherChannel here: that would make it a client component. */
+    weather: React.ReactNode;
 }
 
-export default function ClientLanding({episodes, posts}: ClientLandingProps) {
+export default function ClientLanding({episodes, posts, weather}: ClientLandingProps) {
     return (
         <>
             <GlobalStyle />
@@ -87,6 +90,8 @@ export default function ClientLanding({episodes, posts}: ClientLandingProps) {
                 <Work />
                 <About />
                 <Podcast episodes={episodes} />
+                {/* Directly after #pod: the two side projects read as a pair. */}
+                {weather}
                 {/* TEMP: hide Bravo Outsider (Craig 2026-12-01). Undo: revert the TEMP commit. */}
                 {/* <BravoOutsider /> */}
                 <Archive posts={posts} />
