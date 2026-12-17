@@ -1,21 +1,43 @@
-// Server component: no "use client". The whole section, poster included, is static
-// HTML styled by rwc- rules in app/globals.css, so it adds nothing to the page's JS bundle
-// or to first paint. page.tsx renders it and hands it to ClientLandingPage as a prop.
-// The only client code is WeatherPower, which wires the two buttons and creates the
-// iframe on the power click: nothing is requested from YouTube before then.
+// Server component: no "use client". The whole section, the switched-off set included, is
+// static HTML styled by rwc- rules in app/globals.css, so it adds nothing to the page's JS
+// bundle or to first paint. page.tsx renders it and hands it to ClientLandingPage as a prop.
+// The only client code is WeatherPower, which wires the buttons and creates the iframe on
+// the power click: nothing is requested from YouTube before then.
 
 import {WeatherPower} from "./WeatherPower";
-import {WEATHER_EMBED_URL, WEATHER_LIVE_URL, WEATHER_PAGE_PATH} from "./weatherStream";
+import {WEATHER_CHANNEL_NUMBER, WEATHER_EMBED_URL, WEATHER_LIVE_URL, WEATHER_PAGE_PATH} from "./weatherStream";
 
 const TV_ID = "weather-tv";
 const EMBED_TITLE = "Retro Weather Channel: live Winnipeg weather stream on YouTube";
 
+/* Seven-segment digits, drawn in CSS (no font). Segments a-g clockwise from the top,
+   g in the middle; unlit segments stay faintly visible, as on a real LED readout. */
+const SEGMENTS = ["a", "b", "c", "d", "e", "f", "g"] as const;
+const LIT: Record<string, string> = {
+    "0": "abcdef", "1": "bc", "2": "abdeg", "3": "abcdg", "4": "bcfg",
+    "5": "acdfg", "6": "acdefg", "7": "abc", "8": "abcdefg", "9": "abcdfg",
+};
+
+function SevenSegment({value}: { value: string }) {
+    return (
+        <>
+            {value.split("").map((digit, i) => (
+                <span className="rwc-digit" key={i}>
+                    {SEGMENTS.map((s) => (
+                        <i key={s} className={`rwc-seg rwc-seg-${s}${LIT[digit]?.includes(s) ? " rwc-lit" : ""}`}/>
+                    ))}
+                </span>
+            ))}
+        </>
+    );
+}
+
 export function WeatherChannel() {
+    const channel = String(WEATHER_CHANNEL_NUMBER).padStart(2, "0");
     return (
         <section id="weather" className="rwc-section" aria-labelledby="weather-heading">
-            <div className="rwc-blob" aria-hidden="true"/>
             <div className="rwc-inner">
-                <div>
+                <div className="rwc-copy">
                     <div className="rwc-eyebrow">SIDE PROJECT, QUIETEST ONE</div>
                     <h2 id="weather-heading" className="rwc-heading">Retro Weather<br/>Channel</h2>
                     <p className="rwc-blurb">
@@ -38,51 +60,68 @@ export function WeatherChannel() {
                     </div>
                 </div>
 
-                <div>
+                <div className="rwc-set">
                     <div id={TV_ID} className="rwc-tv" data-on="false">
-                        <div className="rwc-screen">
-                            <button
-                                type="button"
-                                className="rwc-poster"
-                                data-poster=""
-                                aria-label="Turn on: load the Retro Weather Channel live stream from YouTube"
-                            >
-                                <span className="rwc-motifs" aria-hidden="true">
-                                    <span className="rwc-motif rwc-circle"/>
-                                    <span className="rwc-motif rwc-triangle"/>
-                                    <span className="rwc-motif rwc-square"/>
-                                </span>
-                                <span className="rwc-identName">Retro Weather<br/>Channel</span>
-                                <span className="rwc-turnOn"><span aria-hidden="true">▶</span> TURN ON</span>
-                                <span className="rwc-ticker" aria-hidden="true">
-                                    <span className="rwc-tickerTag">CH 24</span>
-                                    WINNIPEG · FORECAST AROUND THE CLOCK
-                                </span>
-                            </button>
-                            {/* Empty until power-on; WeatherPower puts the iframe here. */}
-                            <div className="rwc-picture" data-picture="" hidden/>
-                            <div className="rwc-powerLine" aria-hidden="true"/>
-                            <div className="rwc-scanlines" aria-hidden="true"/>
-                            <div className="rwc-band" aria-hidden="true"/>
-                            <div className="rwc-glass" aria-hidden="true"/>
-                        </div>
+                        <div className="rwc-cabinet">
+                            <div className="rwc-bezel">
+                                {/* Fixed 4:3 box: the iframe fills it absolutely, so loading it cannot shift layout. */}
+                                <div className="rwc-screen">
+                                    <button
+                                        type="button"
+                                        className="rwc-poster"
+                                        data-poster=""
+                                        aria-label={`Turn on the TV: load the Retro Weather Channel live stream from YouTube, channel ${WEATHER_CHANNEL_NUMBER}`}
+                                    />
+                                    {/* Empty until power-on; WeatherPower puts the iframe here. */}
+                                    <div className="rwc-picture" data-picture="" hidden/>
+                                    <div className="rwc-bloom" aria-hidden="true"/>
+                                    <div className="rwc-static" aria-hidden="true"/>
+                                    <div className="rwc-osd" aria-hidden="true">{channel}</div>
+                                    <div className="rwc-powerLine" aria-hidden="true"/>
+                                    <div className="rwc-afterglow" aria-hidden="true"/>
+                                    <div className="rwc-scanlines" aria-hidden="true"/>
+                                    <div className="rwc-band" aria-hidden="true"/>
+                                    <div className="rwc-glass" aria-hidden="true"/>
+                                </div>
+                                <div className="rwc-badge">
+                                    <span className="rwc-lamp" aria-hidden="true"/>
+                                    LIVE · WINNIPEG · 24/7
+                                </div>
+                            </div>
 
-                        <div className="rwc-strip">
-                            <span className="rwc-channel" aria-hidden="true">CH 24</span>
-                            <span className="rwc-live">
-                                <span className="rwc-lamp" aria-hidden="true"/>
-                                LIVE · WINNIPEG · 24/7
-                            </span>
-                            <button type="button" className="rwc-power" data-power="" aria-pressed="false">
-                                <span className="rwc-powerGlyph" aria-hidden="true"/>
-                                POWER
-                            </button>
+                            <div className="rwc-panel">
+                                <div className="rwc-grille" aria-hidden="true"/>
+                                <div className="rwc-readout" aria-hidden="true">
+                                    <SevenSegment value={channel}/>
+                                </div>
+                                <div className="rwc-knobs">
+                                    <span className="rwc-knobWrap" aria-hidden="true">
+                                        <span className="rwc-knob rwc-knobCh"/>
+                                        <span className="rwc-knobLabel">CH</span>
+                                    </span>
+                                    <span className="rwc-knobWrap">
+                                        <button
+                                            type="button"
+                                            className="rwc-knob rwc-knobVol"
+                                            data-sound=""
+                                            aria-pressed="false"
+                                            aria-label="Sound"
+                                            disabled
+                                        />
+                                        <span className="rwc-knobLabel" aria-hidden="true">VOL</span>
+                                    </span>
+                                </div>
+                                <button type="button" className="rwc-power" data-power="" aria-pressed="false">
+                                    <span className="rwc-powerLed" aria-hidden="true"/>
+                                    POWER
+                                </button>
+                            </div>
                         </div>
                     </div>
-                    <p className="rwc-note">Press power to tune in.</p>
-                    <WeatherPower tvId={TV_ID} embedUrl={WEATHER_EMBED_URL} title={EMBED_TITLE}/>
+                    <p className="rwc-note">Press power to tune in to channel {WEATHER_CHANNEL_NUMBER}.</p>
                 </div>
             </div>
+            <WeatherPower tvId={TV_ID} embedUrl={WEATHER_EMBED_URL} title={EMBED_TITLE}/>
         </section>
     );
 }

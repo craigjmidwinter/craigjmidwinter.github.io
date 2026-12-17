@@ -70,38 +70,102 @@ a {
    (components/Jazz/WeatherChannel.tsx), so its styles live in the stylesheet the
    page already loads. That emits them exactly once, with no extra stylesheet and
    no CSS strings in the JS bundle. Classes and keyframes carry an rwc- prefix.
-   The power state is the TV's data-on attribute, set by WeatherPower.tsx. */
+   The power state is the TV's data-on attribute, set by WeatherPower.tsx;
+   data-off-at appears once the set has been switched off.
 
-/* Colour pairings (see README): paper on purple is AA; teal and yellow appear only on
-   the ink bezel/screen, where both clear it. Focus rings are paper on the purple and
-   yellow on the ink, because ink on purple is under 3:1. */
+   The look: an early-90s set in a dark room. A chunky charcoal plastic cabinet with
+   a recessed inner bezel round a 4:3 tube, a side panel with a speaker grille, a red
+   seven-segment channel readout (drawn in CSS, no font), knurled knobs and a push
+   power button. The room is the site's purple taken down to night, with a faint
+   90s confetti pattern and the TV's glow cast onto it. */
+
+/* Colour pairings (see README): paper and yellow on the night-purple room are far above
+   AA (paper ~15:1); the cabinet labels are #a3a3a8 or lighter on charcoal (>5:1).
+   Focus rings are paper in the room and yellow on the cabinet. */
 
 .rwc-section {
     position: relative;
     overflow: hidden;
-    padding: clamp(48px, 7vh, 86px) clamp(20px, 4vw, 56px);
-    background: #8e3d94;
+    isolation: isolate;
+    padding: clamp(56px, 8vh, 96px) clamp(20px, 4vw, 56px);
     color: #fbfaf7;
+    background-color: #1d0f22;
+    background-image: radial-gradient(ellipse 80% 60% at 20% -10%, rgba(142, 61, 148, 0.55), rgba(142, 61, 148, 0) 70%),
+    linear-gradient(180deg, #2b1431 0%, #1d0f22 60%, #140918 100%);
+    /* Where the set stands, for the light it casts (moves under the copy when stacked). */
+    --rwc-glow-x: 50%;
+    --rwc-glow-y: 74%;
+    /* Far below the fold: skip its style, layout and paint until it nears the viewport,
+       so the set costs nothing before first paint. The placeholder heights are the
+       section's measured heights; "auto" then remembers the real one once rendered. */
+    content-visibility: auto;
+    contain-intrinsic-size: auto 840px;
 }
 
-/* Decorative wash behind the TV only; copy never crosses it. */
-.rwc-blob {
+@media (min-width: 600px) {
+    .rwc-section {
+        contain-intrinsic-size: auto 940px;
+    }
+}
+
+@media (min-width: 900px) {
+    .rwc-section {
+        --rwc-glow-x: 71%;
+        --rwc-glow-y: 50%;
+        contain-intrinsic-size: auto 690px;
+    }
+}
+
+/* A faint 90s confetti print on the wall: teal dots, yellow specks, purple rings. */
+.rwc-section::before {
+    content: "";
     position: absolute;
-    right: -60px;
-    bottom: -80px;
-    width: 260px;
-    height: 260px;
-    background: #00a7a0;
-    border-radius: 50%;
-    opacity: 0.3;
+    inset: 0;
+    z-index: -2;
     pointer-events: none;
+    background-image: radial-gradient(circle at 20% 25%, rgba(0, 167, 160, 0.26) 0 2px, rgba(0, 167, 160, 0) 2.5px),
+    radial-gradient(circle at 70% 65%, rgba(233, 230, 74, 0.2) 0 1.5px, rgba(233, 230, 74, 0) 2px),
+    radial-gradient(circle at 50% 50%, rgba(0, 0, 0, 0) 0 4px, rgba(178, 92, 186, 0.28) 4.5px 5.5px, rgba(0, 0, 0, 0) 6px);
+    background-size: 72px 72px, 48px 48px, 110px 110px;
+    background-position: 0 0, 18px 30px, 40px 8px;
+    -webkit-mask-image: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, 0.55) 100%);
+    mask-image: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, 0.55) 100%);
+}
+
+/* The set's light on the room: dim while it is off, a live, faintly breathing cast when on. */
+.rwc-section::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: radial-gradient(ellipse 46% 58% at var(--rwc-glow-x) var(--rwc-glow-y), rgba(64, 196, 170, 0.3) 0%, rgba(0, 167, 160, 0.1) 45%, rgba(0, 167, 160, 0) 72%);
+    opacity: 0.35;
+    transition: opacity 0.9s ease;
+}
+
+.rwc-section:has(.rwc-tv[data-on="true"])::after {
+    opacity: 1;
+    animation: rwc-cast 4.5s ease-in-out infinite;
+}
+
+@keyframes rwc-cast {
+    0%, 100% {
+        opacity: 1;
+    }
+    40% {
+        opacity: 0.82;
+    }
+    46% {
+        opacity: 0.95;
+    }
 }
 
 .rwc-inner {
     position: relative;
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: clamp(28px, 4vw, 56px);
+    gap: clamp(32px, 4vw, 56px);
     align-items: center;
 }
 
@@ -115,6 +179,7 @@ a {
     font: 500 10px/1 'JetBrains Mono', monospace;
     letter-spacing: 0.16em;
     margin-bottom: 12px;
+    color: #e9e64a;
 }
 
 .rwc-heading {
@@ -142,14 +207,11 @@ a {
     letter-spacing: 0.12em;
     padding: 13px 17px;
     text-decoration: none;
-    color: #fbfaf7;
     transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
 
 .rwc-button:hover {
-    color: #fbfaf7;
     transform: translate(-2px, -2px);
-    box-shadow: 6px 6px 0 #e9e64a;
 }
 
 .rwc-button:focus-visible {
@@ -157,159 +219,146 @@ a {
     outline-offset: 3px;
 }
 
+/* Ink on yellow 13.9:1. */
 .rwc-watch {
-    background: #111;
-    border: 2px solid #111;
+    background: #e9e64a;
+    border: 2px solid #e9e64a;
+    color: #111;
+}
+
+.rwc-watch:hover {
+    color: #111;
+    box-shadow: 6px 6px 0 #00a7a0;
 }
 
 .rwc-page {
     background: transparent;
     border: 2px solid #fbfaf7;
+    color: #fbfaf7;
+}
+
+.rwc-page:hover {
+    color: #fbfaf7;
+    box-shadow: 6px 6px 0 #e9e64a;
 }
 
 /* ---------- the television ---------- */
 
+.rwc-set {
+    width: 100%;
+    max-width: 780px;
+    justify-self: center;
+}
+
 .rwc-tv {
     position: relative;
-    background: #1b1b1f;
-    border: 2px solid #111;
-    border-radius: clamp(18px, 2.4vw, 30px);
-    padding: clamp(10px, 1.6vw, 20px) clamp(10px, 1.6vw, 20px) 0;
-    /* The site's hard offset shadow, in yellow, instead of a soft drop shadow. */
-    box-shadow: 12px 12px 0 #e9e64a, inset 0 1px 0 rgba(255, 255, 255, 0.07);
+    container: rwc-tv / inline-size;
+    margin-bottom: 14px;
 }
 
-@media (max-width: 480px) {
-    .rwc-tv {
-        box-shadow: 8px 8px 0 #e9e64a, inset 0 1px 0 rgba(255, 255, 255, 0.07);
-    }
+/* Two stubby feet and the set's shadow on the shelf. */
+.rwc-tv::before {
+    content: "";
+    position: absolute;
+    left: 11%;
+    right: 11%;
+    bottom: -12px;
+    height: 14px;
+    background: linear-gradient(180deg, #19191c, #0c0c0e) left / 13% 100% no-repeat,
+    linear-gradient(180deg, #19191c, #0c0c0e) right / 13% 100% no-repeat;
+    border-radius: 0 0 4px 4px;
 }
 
-/* Fixed 16:9 box: the iframe fills it absolutely, so loading it cannot shift layout. */
+.rwc-tv::after {
+    content: "";
+    position: absolute;
+    left: 2%;
+    right: 2%;
+    bottom: -26px;
+    z-index: -1;
+    height: 34px;
+    background: radial-gradient(closest-side, rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0));
+    pointer-events: none;
+}
+
+.rwc-cabinet {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 18cqi;
+    gap: 3cqi;
+    padding: 3.4cqi 3cqi 3.4cqi 3.4cqi;
+    border-radius: 3.6cqi / 4.4cqi;
+    /* Charcoal plastic: top light, molded grain, darker skirt. */
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.075) 0%, rgba(255, 255, 255, 0) 20%, rgba(0, 0, 0, 0) 72%, rgba(0, 0, 0, 0.28) 100%),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.014) 0 1px, rgba(255, 255, 255, 0) 1px 3px),
+    #2c2c31;
+    box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.11),
+    inset 0 -3px 0 rgba(0, 0, 0, 0.35),
+    inset 2px 0 0 rgba(255, 255, 255, 0.035),
+    inset -2px 0 0 rgba(0, 0, 0, 0.25),
+    0 0 0 1px #111114,
+    0 1.5cqi 0 #19191d,
+    0 1.5cqi 0 1px #0b0b0d,
+    0 3cqi 5cqi rgba(0, 0, 0, 0.55);
+}
+
+/* The thick, recessed inner bezel that slopes down to the tube. */
+.rwc-bezel {
+    position: relative;
+    padding: 2.6cqi 2.6cqi 1.8cqi;
+    border-radius: 2.8cqi / 3.2cqi;
+    background: linear-gradient(160deg, #1c1c20 0%, #242428 45%, #17171a 100%);
+    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.65),
+    inset 0 1.2cqi 1.8cqi rgba(0, 0, 0, 0.55),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.07),
+    0 1px 0 rgba(255, 255, 255, 0.07);
+}
+
+/* Fixed 4:3 box: nothing inside it changes its size, so the iframe cannot shift layout. */
 .rwc-screen {
     position: relative;
-    aspect-ratio: 16 / 9;
+    aspect-ratio: 4 / 3;
     overflow: hidden;
-    /* Unequal radii read as the bulge of a tube without faking a 3D bezel. */
-    border-radius: 5% / 8%;
-    background: radial-gradient(120% 120% at 50% 45%, #1a1d24 0%, #0b0c0f 70%);
+    /* Unequal radii: the bulge of the tube's corners. */
+    border-radius: 7% / 9%;
+    background: radial-gradient(115% 105% at 46% 38%, #222a2b 0%, #101415 52%, #060707 100%);
+    box-shadow: 0 0 0 0.45cqi #0a0a0b, 0 0 0 0.8cqi #2f2f34;
     container-type: inline-size;
     isolation: isolate;
+    transition: box-shadow 0.6s ease;
 }
 
-/* -- poster (powered off) -- */
+/* Phosphor bloom spilling onto the bezel while the set is on. */
+.rwc-tv[data-on="true"] .rwc-screen {
+    box-shadow: 0 0 0 0.45cqi #0a0a0b, 0 0 0 0.8cqi #2f2f34, 0 0 4cqi 0.6cqi rgba(110, 230, 190, 0.16);
+}
+
+/* -- switched off: dark glass, nothing on it; the whole screen is the turn-on button -- */
 
 .rwc-poster {
     position: absolute;
     inset: 0;
     z-index: 0;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 14px;
-    gap: clamp(8px, 3.5cqi, 22px);
+    display: block;
     width: 100%;
     height: 100%;
-    padding: 6% 8% 14%;
     margin: 0;
+    padding: 0;
     border: 0;
-    background: transparent;
-    color: #fbfaf7;
-    font-family: 'Space Grotesk', sans-serif;
-    cursor: pointer;
     border-radius: inherit;
+    background: transparent;
+    cursor: pointer;
 }
 
 .rwc-poster[hidden] {
     display: none;
 }
 
+/* Raised above the glass layers while focused, so the scanlines do not dim the ring. */
 .rwc-poster:focus-visible {
+    z-index: 7;
     outline: 3px solid #e9e64a;
-    outline-offset: -8px;
-}
-
-.rwc-motifs {
-    display: flex;
-    gap: 8px;
-    gap: clamp(6px, 1.6cqi, 12px);
-    align-items: flex-end;
-}
-
-.rwc-motif {
-    display: block;
-    width: 18px;
-    height: 18px;
-    width: clamp(12px, 3.6cqi, 26px);
-    height: clamp(12px, 3.6cqi, 26px);
-}
-
-.rwc-circle {
-    background: #00a7a0;
-    border-radius: 50%;
-}
-
-.rwc-triangle {
-    background: #8e3d94;
-    clip-path: polygon(50% 0, 100% 100%, 0 100%);
-}
-
-.rwc-square {
-    background: #e9e64a;
-}
-
-.rwc-identName {
-    display: block;
-    text-align: center;
-    font: 700 22px/0.95 'Space Grotesk', sans-serif;
-    font-size: clamp(18px, 6.4cqi, 46px);
-    letter-spacing: -0.035em;
-}
-
-.rwc-turnOn {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    font: 500 10px/1 'JetBrains Mono', monospace;
-    letter-spacing: 0.14em;
-    padding: 9px 12px;
-    background: #e9e64a;
-    color: #111;
-    transition: transform 0.15s ease, box-shadow 0.15s ease;
-}
-
-.rwc-poster:hover .rwc-turnOn,
-.rwc-poster:focus-visible .rwc-turnOn {
-    transform: translate(-2px, -2px);
-    box-shadow: 5px 5px 0 #00a7a0;
-}
-
-/* A static nod to the channel's lower-third ticker. Not real weather: nothing is
-   fetched before power-on, so it says what the channel is, not what it reports. */
-.rwc-ticker {
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 8px 6%;
-    padding: clamp(6px, 2.2cqi, 12px) 6%;
-    background: #00a7a0;
-    color: #111;
-    font: 500 9.5px/1 'JetBrains Mono', monospace;
-    font-size: clamp(8px, 1.9cqi, 12px);
-    letter-spacing: 0.12em;
-    white-space: nowrap;
-    overflow: hidden;
-}
-
-.rwc-tickerTag {
-    background: #111;
-    color: #e9e64a;
-    padding: 3px 6px;
+    outline-offset: -10px;
 }
 
 /* -- powered on -- */
@@ -329,7 +378,7 @@ a {
     }
     100% {
         transform: none;
-        filter: none;
+        filter: brightness(1);
     }
 }
 
@@ -352,50 +401,194 @@ a {
     }
 }
 
-/* Shown (and so re-animated) each time the set comes on; display:none otherwise. */
+/* Shown (and so re-animated) each time the set comes on; display:none otherwise.
+   Fill mode backwards, not both: the last frame must not pin the tube filter off. */
 .rwc-picture {
     position: absolute;
     inset: 0;
     z-index: 0;
+    overflow: hidden;
     background: #000;
-    animation: rwc-crtOn 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    /* A warmer, punchier tube. (No SVG url() filter for an RGB split: on high-DPR screens
+       Chrome rasterises a filtered cross-origin iframe at 1x, and the picture shrinks.) */
+    filter: saturate(1.12) contrast(1.06);
+    animation: rwc-crtOn 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
 }
 
 .rwc-picture[hidden] {
     display: none;
 }
 
+/* The stream frame is 16:9 with its slides in a centred 4:3 box: scale the frame so that
+   box fills the screen (16:9 over 4:3 is 133.3% wide), plus 2% overscan, as a real set had.
+   The ticker and the clock sit well inside the 4:3 box, so the overscan does not reach them. */
 .rwc-picture iframe {
     position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
+    top: -1%;
+    left: -18%;
+    width: 136%;
+    height: 102%;
     border: 0;
     display: block;
+}
+
+/* Halation: a soft, brightened copy of what is behind it, at low opacity. */
+.rwc-bloom {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    display: none;
+    pointer-events: none;
+    -webkit-backdrop-filter: blur(2px) brightness(1.3) saturate(1.2);
+    backdrop-filter: blur(2px) brightness(1.3) saturate(1.2);
+    opacity: 0.2;
+}
+
+.rwc-tv[data-on="true"] .rwc-bloom {
+    display: block;
+}
+
+/* The static burst between the power-on line and channel 9. Generated noise, no image file;
+   finite iterations, so nothing keeps repainting once it has faded. */
+@keyframes rwc-noise {
+    0% {
+        background-position: 0 0;
+    }
+    20% {
+        background-position: -61px 37px;
+    }
+    40% {
+        background-position: 43px -88px;
+    }
+    60% {
+        background-position: -97px -21px;
+    }
+    80% {
+        background-position: 72px 55px;
+    }
+}
+
+@keyframes rwc-staticFade {
+    0%, 62% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0;
+    }
+}
+
+.rwc-static {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    display: none;
+    pointer-events: none;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='2.4' intercept='-.7'/%3E%3CfeFuncG type='linear' slope='2.4' intercept='-.7'/%3E%3CfeFuncB type='linear' slope='2.4' intercept='-.7'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") #6b6b6b;
+    background-size: 180px 180px;
+    opacity: 0;
+}
+
+.rwc-tv[data-on="true"] .rwc-static {
+    display: block;
+    animation: rwc-crtOn 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) both,
+    rwc-staticFade 1.35s linear both,
+    rwc-noise 0.12s steps(1, end) 11;
+}
+
+/* On-screen display: the set announces the channel as it tunes, then clears. */
+@keyframes rwc-osd {
+    0%, 30% {
+        opacity: 0;
+    }
+    32%, 85% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0;
+    }
+}
+
+.rwc-osd {
+    position: absolute;
+    top: 8%;
+    left: 9%;
+    z-index: 3;
+    display: none;
+    font: 700 12px/1 'JetBrains Mono', monospace;
+    font-size: clamp(14px, 9cqi, 52px);
+    letter-spacing: 0.04em;
+    color: #72ff8f;
+    text-shadow: 0 0 6px rgba(90, 255, 130, 0.8), 2px 0 0 rgba(255, 40, 40, 0.35), -2px 0 0 rgba(40, 120, 255, 0.35);
+    pointer-events: none;
+    opacity: 0;
+}
+
+.rwc-tv[data-on="true"] .rwc-osd {
+    display: block;
+    animation: rwc-osd 3.4s linear both;
 }
 
 .rwc-powerLine {
     position: absolute;
     inset: 0;
-    z-index: 2;
+    z-index: 4;
     display: none;
-    background: radial-gradient(closest-side, #ffffff 0%, #d9fffd 55%, rgba(0, 167, 160, 0) 100%);
+    background: radial-gradient(closest-side, #ffffff 0%, #e4fff6 55%, rgba(120, 255, 210, 0) 100%);
     pointer-events: none;
 }
 
 .rwc-tv[data-on="true"] .rwc-powerLine {
     display: block;
-    animation: rwc-crtLine 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation: rwc-crtLine 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+/* Switching off: the picture collapses to a line, then to a dot that fades. */
+@keyframes rwc-crtOff {
+    0% {
+        transform: scale(1, 1);
+        opacity: 0.55;
+    }
+    7% {
+        transform: scale(1, 0.012);
+        opacity: 1;
+    }
+    15% {
+        transform: scale(0.03, 0.04);
+        opacity: 1;
+    }
+    30% {
+        transform: scale(0.024, 0.032);
+        opacity: 0.9;
+    }
+    100% {
+        transform: scale(0.012, 0.016);
+        opacity: 0;
+    }
+}
+
+.rwc-afterglow {
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    display: none;
+    background: radial-gradient(closest-side, #ffffff 0%, #e6fff9 45%, rgba(160, 255, 235, 0) 100%);
+    pointer-events: none;
+    opacity: 0;
+}
+
+.rwc-tv[data-on="false"][data-off-at] .rwc-afterglow {
+    display: block;
+    animation: rwc-crtOff 3.6s ease-out both;
 }
 
 /* -- glass: every layer is decorative and lets clicks through -- */
 
 @keyframes rwc-flicker {
-    0%, 48%, 52%, 100% {
+    0%, 47%, 53%, 100% {
         opacity: 1;
     }
     50% {
-        opacity: 0.86;
+        opacity: 0.8;
     }
 }
 
@@ -412,21 +605,22 @@ a {
 .rwc-glass {
     position: absolute;
     inset: 0;
-    z-index: 1;
+    z-index: 5;
     pointer-events: none;
     border-radius: inherit;
 }
 
-/* Fine scanlines: a 1px shade every 3px, light enough that the forecast stays legible. */
+/* Scanlines (a dark line every 3px) over an RGB aperture-grille. Only a hint of them
+   on the dark glass; full strength, with a slow flicker, while the set is on. */
 .rwc-scanlines {
-    background: repeating-linear-gradient(
-            to bottom,
-            rgba(0, 0, 0, 0.2) 0,
-            rgba(0, 0, 0, 0.2) 1px,
-            transparent 1px,
-            transparent 3px
-    );
-    animation: rwc-flicker 7s steps(1, end) infinite;
+    background: repeating-linear-gradient(180deg, rgba(0, 0, 0, 0.36) 0 1px, rgba(0, 0, 0, 0.1) 1px 2px, rgba(0, 0, 0, 0) 2px 3px),
+    repeating-linear-gradient(90deg, rgba(255, 40, 40, 0.05) 0 1px, rgba(40, 255, 80, 0.035) 1px 2px, rgba(40, 90, 255, 0.05) 2px 3px);
+    opacity: 0.3;
+}
+
+.rwc-tv[data-on="true"] .rwc-scanlines {
+    opacity: 1;
+    animation: rwc-flicker 6s steps(1, end) infinite;
 }
 
 .rwc-band {
@@ -434,91 +628,271 @@ a {
     left: 0;
     right: 0;
     top: 0;
-    z-index: 1;
-    height: 20%;
+    z-index: 5;
+    display: none;
+    height: 22%;
     pointer-events: none;
-    background: linear-gradient(
-            to bottom,
-            rgba(255, 255, 255, 0) 0%,
-            rgba(255, 255, 255, 0.035) 50%,
-            rgba(255, 255, 255, 0) 100%
-    );
-    animation: rwc-roll 11s linear infinite;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.045) 50%, rgba(255, 255, 255, 0) 100%);
+}
+
+.rwc-tv[data-on="true"] .rwc-band {
+    display: block;
+    animation: rwc-roll 9s linear infinite;
     will-change: transform;
 }
 
-/* Vignette, phosphor glow and a faint RGB fringe at the edges, then the curved glass:
-   an inset shadow for depth and one soft highlight up top. */
+/* The curved glass: a window-shaped reflection up top, a faint arc of light along
+   the bulge, darkened corners (the hint of barrel curvature), a deep inset edge and,
+   once on, a thin red/blue convergence fringe and phosphor glow at the rim. */
 .rwc-glass {
-    background: radial-gradient(130% 80% at 28% -10%, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0) 42%),
-    radial-gradient(ellipse at center, rgba(0, 0, 0, 0) 58%, rgba(0, 0, 0, 0.5) 100%);
-    box-shadow: inset 2px 0 0 rgba(255, 70, 70, 0.14),
-    inset -2px 0 0 rgba(70, 130, 255, 0.14),
+    z-index: 6;
+    background: radial-gradient(58% 34% at 30% 13%, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0) 72%),
+    radial-gradient(150% 95% at 50% 118%, rgba(255, 255, 255, 0) 63%, rgba(255, 255, 255, 0.055) 65.5%, rgba(255, 255, 255, 0) 68%),
+    radial-gradient(ellipse 72% 68% at 50% 50%, rgba(0, 0, 0, 0) 60%, rgba(0, 0, 0, 0.6) 100%);
+    box-shadow: inset 0 0 2.2cqi 0.7cqi rgba(0, 0, 0, 0.78),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+}
+
+.rwc-tv[data-on="true"] .rwc-glass {
+    box-shadow: inset 0 0 2.2cqi 0.7cqi rgba(0, 0, 0, 0.7),
     inset 0 0 0 1px rgba(255, 255, 255, 0.05),
-    inset 0 0 28px 6px rgba(0, 0, 0, 0.7),
-    inset 0 0 70px rgba(0, 167, 160, 0.16);
+    inset 2px 0 0 rgba(255, 60, 60, 0.2),
+    inset -2px 0 0 rgba(60, 140, 255, 0.2),
+    inset 0 0 7cqi rgba(120, 255, 200, 0.12);
 }
 
-/* ---------- set-top strip ---------- */
-
-.rwc-strip {
+.rwc-badge {
     display: flex;
-    flex-wrap: wrap;
     align-items: center;
-    justify-content: space-between;
-    gap: 10px 14px;
-    padding: clamp(10px, 1.4vw, 14px) 4px;
-    color: #fbfaf7;
-    font: 500 9.5px/1 'JetBrains Mono', monospace;
-    letter-spacing: 0.14em;
-}
-
-.rwc-channel {
-    border: 1.5px solid #00a7a0;
-    color: #00a7a0;
-    padding: 4px 6px;
-}
-
-.rwc-live {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    margin-right: auto;
+    justify-content: center;
+    gap: 1.4cqi;
+    margin-top: 1.9cqi;
+    color: #b4b4ba;
+    font: 500 8px/1 'JetBrains Mono', monospace;
+    font-size: clamp(8px, 1.45cqi, 11px);
+    letter-spacing: 0.18em;
+    white-space: nowrap;
 }
 
 .rwc-lamp {
     display: block;
-    width: 8px;
-    height: 8px;
+    flex: none;
+    width: 7px;
+    height: 7px;
     border-radius: 50%;
-    background: #57561f;
+    background: #23403e;
     transition: background 0.3s ease, box-shadow 0.3s ease;
 }
 
 .rwc-tv[data-on="true"] .rwc-lamp {
-    background: #00a7a0;
+    background: #00d6cc;
     box-shadow: 0 0 6px 1px #00a7a0;
 }
 
-.rwc-power {
-    display: inline-flex;
+/* ---------- side panel: grille, readout, knobs, power ---------- */
+
+.rwc-panel {
+    display: flex;
+    flex-direction: column;
     align-items: center;
-    gap: 8px;
+    gap: 2.6cqi;
+    padding: 0.6cqi 0 0.4cqi;
+}
+
+.rwc-grille {
+    flex: 1 1 auto;
+    width: 100%;
+    min-height: 10cqi;
+    border-radius: 1.2cqi;
+    background: repeating-linear-gradient(180deg, #0e0e11 0 0.8cqi, #303036 0.8cqi 1.5cqi);
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.7), 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.rwc-readout {
+    display: flex;
+    justify-content: center;
+    gap: 1.3cqi;
+    width: 100%;
+    padding: 1.5cqi 1.6cqi;
+    border-radius: 0.8cqi;
+    background: radial-gradient(120% 100% at 50% 30%, #1d0806 0%, #0a0302 100%);
+    box-shadow: inset 0 0 0 1px #000, inset 0 0.9cqi 1.4cqi rgba(0, 0, 0, 0.8), 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.rwc-digit {
+    position: relative;
+    display: block;
+    width: 5cqi;
+    height: 8.6cqi;
+    transform: skewX(-6deg);
+}
+
+.rwc-seg {
+    position: absolute;
+    display: block;
+    background: rgba(255, 50, 30, 0.08);
+}
+
+/* Off: the readout sits dim at its channel, as sets with a standby display did. */
+.rwc-seg.rwc-lit {
+    background: rgba(255, 59, 36, 0.3);
+}
+
+.rwc-tv[data-on="true"] .rwc-seg.rwc-lit {
+    background: #ff3d26;
+}
+
+.rwc-tv[data-on="true"] .rwc-digit {
+    filter: drop-shadow(0 0 0.6cqi rgba(255, 60, 30, 0.75));
+}
+
+.rwc-seg-a,
+.rwc-seg-d,
+.rwc-seg-g {
+    left: 11%;
+    right: 11%;
+    height: 11%;
+    clip-path: polygon(0 50%, 14% 0, 86% 0, 100% 50%, 86% 100%, 14% 100%);
+}
+
+.rwc-seg-a {
+    top: 0;
+}
+
+.rwc-seg-g {
+    top: 44.5%;
+}
+
+.rwc-seg-d {
+    bottom: 0;
+}
+
+.rwc-seg-b,
+.rwc-seg-c,
+.rwc-seg-e,
+.rwc-seg-f {
+    width: 17%;
+    height: 45%;
+    clip-path: polygon(50% 0, 100% 12%, 100% 88%, 50% 100%, 0 88%, 0 12%);
+}
+
+.rwc-seg-f {
+    left: 0;
+    top: 3%;
+}
+
+.rwc-seg-b {
+    right: 0;
+    top: 3%;
+}
+
+.rwc-seg-e {
+    left: 0;
+    bottom: 3%;
+}
+
+.rwc-seg-c {
+    right: 0;
+    bottom: 3%;
+}
+
+.rwc-knobs {
+    display: flex;
+    justify-content: center;
+    gap: 2.4cqi;
+}
+
+.rwc-knobWrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.9cqi;
+}
+
+/* Knurled knob: ridges and cap stay put; only the pointer (::after) turns. */
+.rwc-knob {
+    position: relative;
+    display: block;
+    width: 6.8cqi;
+    height: 6.8cqi;
+    min-width: 24px;
+    min-height: 24px;
     margin: 0;
-    padding: 7px 10px;
-    border: 1.5px solid #8a8a90;
-    border-radius: 999px;
-    background: transparent;
-    color: #fbfaf7;
-    font: inherit;
-    letter-spacing: inherit;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: radial-gradient(circle at 38% 32%, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0) 30%),
+    radial-gradient(circle, #2f2f35 0 55%, rgba(0, 0, 0, 0) 56%),
+    repeating-conic-gradient(#3e3e45 0 7deg, #1b1b1f 7deg 14deg);
+    box-shadow: 0 0 0 0.35cqi #151518, 0 0.6cqi 0.9cqi rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    --rwc-turn: 0deg;
+}
+
+.rwc-knob::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: linear-gradient(#e2e2e6, #e2e2e6) 50% 12% / 11% 30% no-repeat;
+    transform: rotate(var(--rwc-turn));
+    transition: transform 0.35s ease;
+}
+
+/* The channel knob rests at "9". */
+.rwc-knobCh {
+    --rwc-turn: 118deg;
+}
+
+.rwc-knobVol {
+    --rwc-turn: -130deg;
     cursor: pointer;
 }
 
+.rwc-knobVol[aria-pressed="true"] {
+    --rwc-turn: 40deg;
+}
+
+.rwc-knobVol:disabled {
+    cursor: default;
+}
+
+.rwc-knobVol:focus-visible {
+    outline: 2px solid #e9e64a;
+    outline-offset: 4px;
+}
+
+.rwc-knobLabel {
+    color: #a3a3a8;
+    font: 500 8px/1 'JetBrains Mono', monospace;
+    font-size: clamp(8px, 1.3cqi, 10px);
+    letter-spacing: 0.16em;
+}
+
+/* A chunky push switch with a standby LED: red while off, green while on. */
+.rwc-power {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.1cqi;
+    width: 100%;
+    min-height: 30px;
+    margin: 0;
+    padding: 1.2cqi 1.2cqi;
+    border: 1px solid #0f0f12;
+    border-radius: 0.9cqi;
+    background: linear-gradient(180deg, #3d3d44 0%, #27272c 100%);
+    box-shadow: 0 0.5cqi 0 #111114, inset 0 1px 0 rgba(255, 255, 255, 0.15);
+    color: #dcdce0;
+    font: 500 8px/1 'JetBrains Mono', monospace;
+    font-size: clamp(8px, 1.4cqi, 11px);
+    letter-spacing: 0.16em;
+    cursor: pointer;
+    transition: transform 0.08s ease, box-shadow 0.08s ease;
+}
+
 .rwc-tv[data-on="true"] .rwc-power {
-    border-color: #e9e64a;
-    background: #e9e64a;
-    color: #111;
+    transform: translateY(0.35cqi);
+    box-shadow: 0 0.15cqi 0 #111114, inset 0 1px 0 rgba(255, 255, 255, 0.08), inset 0 0.4cqi 0.8cqi rgba(0, 0, 0, 0.35);
 }
 
 .rwc-power:focus-visible {
@@ -526,55 +900,115 @@ a {
     outline-offset: 3px;
 }
 
-/* Drawn, not a glyph: U+23FB is missing from both site fonts and would fall back. */
-.rwc-powerGlyph {
-    position: relative;
+.rwc-powerLed {
     display: block;
-    width: 10px;
-    height: 10px;
-    border: 1.5px solid currentColor;
-    border-top-color: transparent;
+    flex: none;
+    width: 7px;
+    height: 7px;
     border-radius: 50%;
+    background: #d2321f;
+    box-shadow: 0 0 5px rgba(255, 60, 30, 0.75);
 }
 
-.rwc-powerGlyph::after {
-    content: "";
-    position: absolute;
-    left: 50%;
-    top: -3px;
-    width: 1.5px;
-    height: 6px;
-    margin-left: -0.75px;
-    background: currentColor;
+.rwc-tv[data-on="true"] .rwc-powerLed {
+    background: #4dff7a;
+    box-shadow: 0 0 6px rgba(80, 255, 120, 0.85);
+}
+
+/* Narrow sets (phones): the panel moves under the screen as one row. */
+@container rwc-tv (max-width: 560px) {
+    .rwc-cabinet {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 3.6cqi;
+        padding: 4cqi 4cqi 4.4cqi;
+        border-radius: 5cqi / 6cqi;
+    }
+
+    .rwc-bezel {
+        padding: 3.4cqi 3.4cqi 2.6cqi;
+    }
+
+    .rwc-badge {
+        margin-top: 2.8cqi;
+        font-size: clamp(8px, 2.4cqi, 11px);
+    }
+
+    .rwc-panel {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        gap: 3.4cqi;
+        padding: 0 1cqi;
+    }
+
+    .rwc-grille {
+        flex: 1 1 0;
+        align-self: stretch;
+        min-height: 0;
+        background: repeating-linear-gradient(90deg, #0e0e11 0 1.3cqi, #303036 1.3cqi 2.5cqi);
+    }
+
+    .rwc-readout {
+        width: auto;
+        padding: 2cqi 2.4cqi;
+        gap: 1.8cqi;
+    }
+
+    .rwc-digit {
+        width: 6cqi;
+        height: 10.4cqi;
+    }
+
+    .rwc-knob {
+        width: 10cqi;
+        height: 10cqi;
+    }
+
+    .rwc-knobLabel {
+        font-size: clamp(8px, 2.2cqi, 10px);
+    }
+
+    .rwc-power {
+        width: auto;
+        min-height: 36px;
+        padding: 2.2cqi 3cqi;
+        font-size: clamp(8px, 2.4cqi, 11px);
+    }
 }
 
 .rwc-note {
-    margin: 22px 0 0;
+    margin: 30px 0 0;
     font: 400 9.5px/1.5 'JetBrains Mono', monospace;
     letter-spacing: 0.1em;
 }
 
-/* No flicker, no rolling band, no power-on animation; static scanlines stay. */
+/* No flicker, rolling band, power-on line, static burst, OSD fade or afterglow; the
+   static scanlines and the glow on the room stay, unanimated. */
 @media (prefers-reduced-motion: reduce) {
     .rwc-button,
-    .rwc-turnOn,
-    .rwc-lamp {
+    .rwc-lamp,
+    .rwc-screen,
+    .rwc-power,
+    .rwc-knob::after,
+    .rwc-section::after {
         transition: none;
     }
 
-    .rwc-button:hover,
-    .rwc-poster:hover .rwc-turnOn,
-    .rwc-poster:focus-visible .rwc-turnOn {
+    .rwc-button:hover {
         transform: none;
     }
 
     .rwc-picture,
-    .rwc-scanlines {
+    .rwc-tv[data-on="true"] .rwc-scanlines,
+    .rwc-section:has(.rwc-tv[data-on="true"])::after {
         animation: none;
     }
 
-    .rwc-band,
-    .rwc-tv[data-on="true"] .rwc-powerLine {
+    .rwc-tv[data-on="true"] .rwc-band,
+    .rwc-tv[data-on="true"] .rwc-static,
+    .rwc-tv[data-on="true"] .rwc-osd,
+    .rwc-tv[data-on="true"] .rwc-powerLine,
+    .rwc-tv[data-on="false"][data-off-at] .rwc-afterglow {
         display: none;
     }
 }
