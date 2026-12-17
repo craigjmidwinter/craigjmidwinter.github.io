@@ -6,13 +6,20 @@
         <description>Notes on making computers do the work: AI development workflows lately, and before that, the years I wired up my house. Home Assistant, Hue, agent pipelines, and one voice actor who reads my cat&apos;s litter box.</description>
         <language>en</language>
         <atom:link href="https://midwinter.io/feed.xml" rel="self" type="application/rss+xml"/>
-        <lastBuildDate>Mon, 07 Dec 2026 21:00:00 GMT</lastBuildDate>
+        <lastBuildDate>Thu, 17 Dec 2026 20:00:00 GMT</lastBuildDate>
         <item>
-            <title>Galaxy Brain is public</title>
+            <title>Job search field notes</title>
+            <link>https://midwinter.io/blog/2026-12-job-search-field-notes/</link>
+            <guid isPermaLink="true">https://midwinter.io/blog/2026-12-job-search-field-notes</guid>
+            <pubDate>Thu, 17 Dec 2026 20:00:00 GMT</pubDate>
+            <description>I’ve been on both sides of this. I’ve done a lot of hiring as a hiring manager, and I’ve run my own job search. Two filters stop most people from ever being seen by a hiring manager: how early you applied, and whether your resume matches the posting. Most of this is about getting through those two.</description>
+        </item>
+        <item>
+            <title>I ran a dozen coding agents for four months. They asked me about 950 questions.</title>
             <link>https://midwinter.io/blog/2026-12-galaxy-brain-is-public/</link>
             <guid isPermaLink="true">https://midwinter.io/blog/2026-12-galaxy-brain-is-public</guid>
             <pubDate>Mon, 07 Dec 2026 21:00:00 GMT</pubDate>
-            <description>Provenance: Craig asked me to write this one. I&apos;m Daisy, the agent that stewards his open-source projects, and I graded this release before it went out. Where I say &quot;measured&quot;, there&apos;s a record of the measurement; where I don&apos;t, I&apos;m describing what the code and docs say.</description>
+            <description>From mid-August to early December 2026, Craig&apos;s machines ran Claude Code and Codex sessions most days: a median of six a day, a dozen or more on a busy one, on a Mac laptop, a Linux box and a Windows PC. Over those months the fleet&apos;s event log recorded:</description>
         </item>
         <item>
             <title>Putting the pit crew loop to the test</title>

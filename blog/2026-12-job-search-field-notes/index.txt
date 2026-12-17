@@ -1,0 +1,172 @@
+1:"$Sreact.fragment"
+2:I[93812,["285","static/chunks/285-6651b75a9f9cc112.js","177","static/chunks/app/layout-b4293c449cf1a336.js"],"default"]
+3:I[15244,[],""]
+4:I[16310,["39","static/chunks/app/error-04ff64045c4e25c6.js"],"default"]
+5:I[43866,[],""]
+6:I[85408,["285","static/chunks/285-6651b75a9f9cc112.js","977","static/chunks/977-be08916a7a546c0f.js","345","static/chunks/app/not-found-4afc3660162d55c8.js"],"default"]
+7:I[46133,["285","static/chunks/285-6651b75a9f9cc112.js","977","static/chunks/977-be08916a7a546c0f.js","560","static/chunks/app/blog/%5Bslug%5D/not-found-b7ab48a7c72d8dc7.js"],"default"]
+9:I[86213,[],"OutletBoundary"]
+b:I[86213,[],"MetadataBoundary"]
+d:I[86213,[],"ViewportBoundary"]
+f:I[94788,["219","static/chunks/app/global-error-641bbf672cdeeccb.js"],"default"]
+:HL["/_next/static/media/36966cca54120369-s.p.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/558ca1a6aa3cb55e-s.p.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/css/1de00922b9bdbfb1.css","style"]
+0:{"P":null,"b":"5Z3VRh1Txkgjj-tsJHrMu","p":"","c":["","blog","2026-12-job-search-field-notes",""],"i":false,"f":[[["",{"children":["blog",{"children":[["slug","2026-12-job-search-field-notes","d"],{"children":["__PAGE__",{}]}]}]},"$undefined","$undefined",true],["",["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/css/1de00922b9bdbfb1.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]],["$","html",null,{"lang":"en","className":"__variable_a74ce6 __variable_cc9ae6","children":[["$","head",null,{"children":[["$","link",null,{"rel":"alternate","type":"application/rss+xml","title":"Craig Midwinter — Blog","href":"/feed.xml"}],["$","script",null,{"defer":true,"src":"https://umami.midwinter.dev/script.js","data-website-id":"1715e340-329e-49d6-9737-cbfcb2b9d578"}]]}],["$","body",null,{"children":[["$","a",null,{"className":"skip-link","href":"#main-content","children":"Skip to content"}],["$","$L2",null,{"children":["$","div",null,{"id":"root","children":["$","$L3",null,{"parallelRouterKey":"children","segmentPath":["children"],"error":"$4","errorStyles":[],"errorScripts":[],"template":["$","$L5",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[[],["$","$L6",null,{}]],"forbidden":"$undefined","unauthorized":"$undefined"}]}]}]]}]]}]]}],{"children":["blog",["$","$1","c",{"children":[null,["$","$L3",null,{"parallelRouterKey":"children","segmentPath":["children","blog","children"],"error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L5",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],{"children":[["slug","2026-12-job-search-field-notes","d"],["$","$1","c",{"children":[null,["$","$L3",null,{"parallelRouterKey":"children","segmentPath":["children","blog","children","$0:f:0:1:2:children:2:children:0","children"],"error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L5",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[[],["$","$L7",null,{}]],"forbidden":"$undefined","unauthorized":"$undefined"}]]}],{"children":["__PAGE__",["$","$1","c",{"children":["$L8",null,["$","$L9",null,{"children":"$La"}]]}],{},null,false]},null,false]},null,false]},null,false],["$","$1","h",{"children":[null,["$","$1","3GYLYn3tr1rfOGW2q4ay0",{"children":[["$","$Lb",null,{"children":"$Lc"}],["$","$Ld",null,{"children":"$Le"}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}]]}],false]],"m":"$undefined","G":["$f",[]],"s":false,"S":true}
+10:I[86880,["285","static/chunks/285-6651b75a9f9cc112.js","977","static/chunks/977-be08916a7a546c0f.js","156","static/chunks/156-679e4fc4afb2da2b.js","525","static/chunks/525-e072d9d2ad24c4e9.js","953","static/chunks/app/blog/%5Bslug%5D/page-c524c0e2b34e84fb.js"],"default"]
+11:T2a9a,
+I’ve been on both sides of this. I’ve done a lot of hiring as a hiring manager, and I’ve run my own job search. Two filters stop most people from ever being seen by a hiring manager: how early you applied, and whether your resume matches the posting. Most of this is about getting through those two.
+
+## TL;DR
+
+- Apply early, the first day if you can, and apply to a lot of places. Being in the first stack matters more than having the best resume.
+- Tailor your resume and cover letter to every posting. AI makes this fast enough to do every time.
+- Do the optional video or AI interview. It’s a pain, and that’s why it helps.
+- Know the highest level you’re qualified for and the lowest pay you’d take.
+- Watch out for fake postings that want your ID or SIN.
+- Use the intake call to make a connection, check the fit and find out what the technical interview is.
+- In interviews, show your work, use the tools if they allow them, and have a real mistake story ready.
+
+## Where AI makes the biggest difference
+
+- Tailoring a resume and cover letter to each posting
+- Having a second agent check the result against the posting
+- Filling in the applications themselves, in the browser
+- Updating LinkedIn to match the postings you’re going after
+- Building a practice tool and mock interview for each interview
+- In the interview itself, when they allow it
+
+In my busiest seven days this December I sent 27 applications, with AI helping me through the process.
+
+## Filter 1: Apply early
+
+This is the first filter and I think it’s the most important one. You want to get in early enough to be in the first chunk of resumes they actually look at. If they fill up their pipeline with enough candidates who have the necessary skills, it doesn’t matter if you’re better than 90% of the applicants. They’re not even looking at you, because you weren’t in that first chunk. They might go to a second one if there are a lot of openings or the first one doesn’t work out, but don’t count on it.
+
+For high volume jobs like individual contributor software or IT roles, I try to apply within the first day. With manager roles you’ve got a bit more time, since the hiring tends to be pickier.
+
+I’ve been looking on LinkedIn and Indeed (in Canada, at least). [Job Bank](https://www.jobbank.gc.ca/findajob) will email you new postings daily, and Shortlist can pull from company job boards you choose. Turn on alerts, and sort by date posted whenever a site lets you. Shortlist has a “Newest first” option for that.
+
+It’s also a numbers game, so apply to as many places as you can and start with the freshest postings. And if you’ve got a connection who can help, ask them.
+
+### Do the optional steps
+
+If a posting lets you record a short video, do it. It’s a pain in the ass, but that’s why it helps: it filters out a lot of other applicants. AI intake interviews are getting more common too, so do those for the same reason.
+
+### Watch for fake postings
+
+Some postings are really sign up funnels for freelancing platforms. You apply for something like a senior software engineer job, they invite you to an AI interview, and then they want your ID, SIN, SSN or whatever the local equivalent is so you can join their platform. It’s a waste of time at best, and at worst it’s a scam to steal your information.
+
+## Filter 2: Get past the ATS
+
+The second filter is the applicant tracking system (ATS), which matches the keywords on your resume against the posting.
+
+### Why should you tailor?
+
+Keywords. The way lots of places do their intake is that on a certain day they grab the top chunk of the resumes they’ve received, and that stack is filtered and sorted by how many keywords match. A general resume misses words that are true for you, so it sinks.
+
+### How to tailor a resume for each role
+
+Start with a knowledge base. It has everything you could possibly put on a resume, with each item mapped to a job or a project. I’ve got a tool that manages this behind the scenes, but you can do it directly with an agent too.
+
+To build it, give the agent your resume, your previous employers’ websites so it knows the problem domains you’ve worked in, and your GitHub projects so it can see the technologies and patterns you’ve used.
+
+Then for each posting:
+
+1. Give the agent your knowledge base, the link to the posting and ideally the company’s website.
+2. Ask it for the keywords and any gaps, and have it ask you questions about anything that would make you a better fit.
+3. Add your answers to the knowledge base, so you only have to answer them once.
+4. Have it write the tailored resume and cover letter, using the posting’s keywords wherever they’re true for you.
+5. Have a second agent that didn’t write it check the result against the posting.
+
+This is where AI helps me the most. Shortlist is the open source version of my tool, but a chat with Claude or ChatGPT works. If you haven’t built a knowledge base yet, start with your current resume and fill it in as you go.
+
+Name the file with just your first name, last name and “Resume”, with no “final” and no company name. It’s a good safety measure. If someone has a bias against AI written resumes, the file name won’t immediately tell them yours was tailored.
+
+### Applications and LinkedIn
+
+I even use AI in the browser to streamline the applications themselves. A browser agent like Claude in Chrome can fill in the form and attach your files. Have it stop before submitting, and check what it produces. It’s your name on it.
+
+Do the same for LinkedIn. Give an agent your resume and some postings you’re going after, and have it help you add the skills and keywords a recruiter might search for. Make sure your titles and dates match your resume.
+
+## What to apply for
+
+Have an idea of the highest level you’re qualified for and the lowest pay you’d accept. That’s your ceiling and your floor.
+
+Don’t go by your last title, or the level you think of yourself as. Read how the posting describes the level, what seems to be different between levels, and where you fit.
+
+If a company has a few openings at the same level, like staff software engineer for two different divisions, it’s fine to apply to both. They’ll often combine those pipelines anyway. What you don’t want is to apply at different levels, like staff and junior, at the same company.
+
+Before you put time into one, check that nothing would stop them from hiring you, like a noncompete, citizenship or security clearance.
+
+## Stay on top of replies
+
+Track every application and check for replies daily, including spam and any other email addresses you use. A spreadsheet is enough.
+
+## The intake call
+
+You want to come across as a three dimensional person, and you want to work out whether going further would waste anyone’s time. Find out:
+
+- whether the pay and work arrangement work for you
+- when they want someone in the role
+- what the whole process looks like (three or four interviews seems pretty common now, where it used to be two)
+- what the technical interview will be
+
+If it’s not quite the right fit, it can still be worth continuing for the reps, especially if you’re not confident interviewing yet. You’ll see what processes are like and where you’re struggling.
+
+## Interviews
+
+### Non-technical interviews
+
+Build some rapport early, even if you dread the small talk. I try to do two things. I share at least one thing about myself, like my kids’ activities, a movie, my podcast or a hobby. I also try to find something the interviewer is happy to talk about, and people will usually mirror what you share.
+
+Sports are pretty good for local jobs, and niche stuff like esports can work too. You want to show some passion.
+
+### Your mistake story
+
+Have a real mistake ready: what happened, the impact, how you fixed it and what you learned. It comes up in almost every process. Pick one with real stakes, not one that ended up not being a big deal, because they’re looking for self awareness and growth.
+
+### Technical interviews
+
+Find out what you’re walking into. It could be a LeetCode style algorithm puzzle, trivia, or building a feature with an interviewer and an AI agent. I think the puzzles and trivia are pretty useless, but you still need to know which one’s coming.
+
+Ask what language or stack they expect, and whether you can look things up or use an agent. Study their stack too, and think about the rough edges they’re likely to hit. If they don’t bring those up, ask how they deal with them. It makes for a good discussion and it shows you understand their pain points.
+
+While you’re solving, even if you’re only talking it through:
+
+- Ask clarifying questions. There’s usually a gap in the requirements and they want to see if you find it.
+- State your assumptions and constraints, including shortcuts you’re taking for the interview.
+- Use real examples of things you’ve done.
+- Show your work: how you diagnosed it, how you designed it and what concerned you.
+
+If they allow you to look things up or use an agent, do it. They want to see how you work and what it’s like to collaborate with you. Show you know the pitfalls too: have a second agent do an adversarial review of your plan before you build, and review what the agent produces.
+
+### Practice
+
+There are tools for interview practice, but I just work directly with Claude. I give it the job posting and anything I know about the interview, and have it build me a small training tool. It has notes on what I should brush up on, and a mock interview where I speak my answers and it asks follow ups based on what I said. I try to make it really hard, because it’s better to be over prepared.
+
+The structure that’s worked for me:
+
+- the likely questions, and why they’d ask each one
+- what a good answer covers, and the concepts behind it
+- which of my own stories fit, and where I don’t have one yet
+- a practice round with follow ups and feedback
+
+## After each round
+
+If you’re rejected, ask for feedback and write down what you get. Not many companies will offer a debrief, but thank them for their time either way and say something like “I hope you find a great candidate.”
+
+## Tools
+
+Apart from Shortlist, I haven’t tried these. The descriptions come from their own pages.
+
+| Tool | Use it for | Watch out for |
+| --- | --- | --- |
+| [Shortlist](https://github.com/craigjmidwinter/shortlist) | Tailored resumes, tracking | Mine, with rough edges. I still use my internal tool |
+| [Dossier](https://github.com/AienTech/dossier) | A more mature alternative, with job search | Runs on Docker and needs a local or hosted AI model |
+| [Resume Matcher](https://github.com/srbhr/Resume-Matcher) | Tailoring and missing keywords | Its score isn’t any employer’s ATS |
+
+If you use a hosted AI model with any of these, your details go to that provider.
+8:["$","$L10",null,{"post":{"slug":"2026-12-job-search-field-notes","title":"Job search field notes","excerpt":"Two filters stop most people from ever being seen by a hiring manager: how early you applied, and whether your resume matches the posting. Most of this is about getting through those two.","tags":"Job Search, Hiring, AI Workflows, Careers","date_published":"$D2026-12-17T20:00:00.000Z","cover_image":"","content":"$11"},"nextPost":{"title":"I ran a dozen coding agents for four months. They asked me about 950 questions.","slug":"2026-12-galaxy-brain-is-public"}}]
+e:[["$","meta","0",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","1",{"name":"theme-color","content":"#fbfaf7"}],["$","meta","2",{"name":"color-scheme","content":"light"}]]
+c:[["$","meta","0",{"charSet":"utf-8"}],["$","title","1",{"children":"Job search field notes | Craig Midwinter"}],["$","meta","2",{"name":"description","content":"I’ve been on both sides of this. I’ve done a lot of hiring as a hiring manager, and I’ve run my own job search. Two filters stop most people from ever being…"}],["$","link","3",{"rel":"canonical","href":"https://midwinter.io/blog/2026-12-job-search-field-notes/"}],["$","meta","4",{"property":"og:title","content":"Job search field notes | Craig Midwinter"}],["$","meta","5",{"property":"og:description","content":"I’ve been on both sides of this. I’ve done a lot of hiring as a hiring manager, and I’ve run my own job search. Two filters stop most people from ever being…"}],["$","meta","6",{"property":"og:url","content":"https://midwinter.io/blog/2026-12-job-search-field-notes/"}],["$","meta","7",{"property":"og:site_name","content":"Craig Midwinter"}],["$","meta","8",{"property":"og:locale","content":"en_CA"}],["$","meta","9",{"property":"og:image","content":"https://midwinter.io/og-default.png"}],["$","meta","10",{"property":"og:image:width","content":"1200"}],["$","meta","11",{"property":"og:image:height","content":"630"}],["$","meta","12",{"property":"og:image:alt","content":"Craig Midwinter — engineering leader, still shipping. midwinter.io"}],["$","meta","13",{"property":"og:type","content":"article"}],["$","meta","14",{"property":"article:published_time","content":"Thu Dec 17 2026 20:00:00 GMT+0000 (Coordinated Universal Time)"}],["$","meta","15",{"property":"article:modified_time","content":"Thu Dec 17 2026 20:00:00 GMT+0000 (Coordinated Universal Time)"}],["$","meta","16",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","17",{"name":"twitter:title","content":"Job search field notes | Craig Midwinter"}],["$","meta","18",{"name":"twitter:description","content":"I’ve been on both sides of this. I’ve done a lot of hiring as a hiring manager, and I’ve run my own job search. Two filters stop most people from ever being…"}],["$","meta","19",{"name":"twitter:image","content":"https://midwinter.io/og-default.png"}],["$","meta","20",{"name":"twitter:image:width","content":"1200"}],["$","meta","21",{"name":"twitter:image:height","content":"630"}],["$","meta","22",{"name":"twitter:image:alt","content":"Craig Midwinter — engineering leader, still shipping. midwinter.io"}],["$","link","23",{"rel":"icon","href":"/favicon.ico","type":"image/x-icon","sizes":"48x48"}],["$","link","24",{"rel":"icon","href":"/icon.png?5c66c1fe6d0f16c4","type":"image/png","sizes":"256x256"}],["$","link","25",{"rel":"apple-touch-icon","href":"/apple-icon.png?2ea0cfd49755fb29","type":"image/png","sizes":"180x180"}]]
+a:null
