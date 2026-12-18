@@ -1,4 +1,4 @@
-/* The Retro Weather Channel's YouTube channel. Link and embed by CHANNEL, never by a
+/* The YouTube channel, Weather Channel Winnipeg. Link and embed by CHANNEL, never by a
    video id: the stream gets a new id every time it restarts, and a hard-coded id goes
    stale (the 2026-12-15 refresh bug on /weather-channel/ came from exactly that).
    Same channel id as the one /weather-channel/ embeds. */

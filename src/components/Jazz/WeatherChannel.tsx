@@ -8,7 +8,7 @@ import {WeatherPower} from "./WeatherPower";
 import {WEATHER_CHANNEL_NUMBER, WEATHER_EMBED_URL, WEATHER_LIVE_URL, WEATHER_PAGE_PATH} from "./weatherStream";
 
 const TV_ID = "weather-tv";
-const EMBED_TITLE = "Retro Weather Channel: live Winnipeg weather stream on YouTube";
+const EMBED_TITLE = "Weather Channel Winnipeg: live weather stream on YouTube";
 
 /* Seven-segment digits, drawn in CSS (no font). Segments a-g clockwise from the top,
    g in the middle; unlit segments stay faintly visible, as on a real LED readout. */
@@ -38,8 +38,8 @@ export function WeatherChannel() {
         <section id="weather" className="rwc-section" aria-labelledby="weather-heading">
             <div className="rwc-inner">
                 <div className="rwc-copy">
-                    <div className="rwc-eyebrow">SIDE PROJECT, QUIETEST ONE</div>
-                    <h2 id="weather-heading" className="rwc-heading">Retro Weather<br/>Channel</h2>
+                    {/* The YouTube channel's own name. */}
+                    <h2 id="weather-heading" className="rwc-heading">Weather Channel<br/>Winnipeg</h2>
                     <p className="rwc-blurb">
                         Winnipeg weather around the clock, in the style of a 1990s cable
                         weather channel: forecast slides and a scrolling ticker, as a 24/7
@@ -70,7 +70,7 @@ export function WeatherChannel() {
                                         type="button"
                                         className="rwc-poster"
                                         data-poster=""
-                                        aria-label={`Turn on the TV: load the Retro Weather Channel live stream from YouTube, channel ${WEATHER_CHANNEL_NUMBER}`}
+                                        aria-label={`Turn on the TV: load the Weather Channel Winnipeg live stream from YouTube, channel ${WEATHER_CHANNEL_NUMBER}`}
                                     />
                                     {/* Empty until power-on; WeatherPower puts the iframe here. */}
                                     <div className="rwc-picture" data-picture="" hidden/>
@@ -85,7 +85,7 @@ export function WeatherChannel() {
                                 </div>
                                 <div className="rwc-badge">
                                     <span className="rwc-lamp" aria-hidden="true"/>
-                                    LIVE · WINNIPEG · 24/7
+                                    CH {WEATHER_CHANNEL_NUMBER} · LIVE · WINNIPEG
                                 </div>
                             </div>
 

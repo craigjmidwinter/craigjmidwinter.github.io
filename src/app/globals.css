@@ -175,13 +175,6 @@ a {
     }
 }
 
-.rwc-eyebrow {
-    font: 500 10px/1 'JetBrains Mono', monospace;
-    letter-spacing: 0.16em;
-    margin-bottom: 12px;
-    color: #e9e64a;
-}
-
 .rwc-heading {
     margin: 0 0 14px;
     font: 700 clamp(30px, 4.4vw, 58px)/0.98 'Space Grotesk', sans-serif;
